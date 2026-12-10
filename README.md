@@ -1,96 +1,143 @@
 # AI Customer Care – Order Support
 
-## Descrizione
+## 1. Descrizione del progetto
 
-AI Customer Care è un prototipo dimostrativo di automazione intelligente per la gestione delle richieste di assistenza clienti di un ristorante.
+AI Customer Care è un prototipo dimostrativo (Proof of Concept) di automazione intelligente per la gestione delle richieste di assistenza clienti di un ristorante.
 
-Il progetto simula un sistema in cui un agente AI interpreta le richieste dei clienti, recupera i dati degli ordini e collabora con un motore di regole per individuare l'azione più appropriata.
+Il progetto simula un flusso di lavoro in cui un agente AI interpreta il messaggio del cliente, individua la tipologia del problema ed estrae il numero dell'ordine. Un sistema di orchestrazione recupera quindi i dati disponibili e li sottopone a un motore di regole deterministiche, che individua l'azione da proporre.
 
-L'obiettivo è dimostrare come l'intelligenza artificiale possa supportare un team di customer care, riducendo le attività ripetitive e mantenendo il controllo umano nei casi che richiedono verifiche.
+L'obiettivo è dimostrare come AI, automazione tradizionale e regole aziendali possano collaborare per supportare un team di customer care, riducendo le attività ripetitive e mantenendo il controllo umano nei casi che richiedono verifiche.
 
-## Funzionalità
+## 2. Funzionalità implementate
 
-- Classificazione delle richieste tramite AI.
-- Estrazione del numero d'ordine dal messaggio.
-- Recupero dei dati da un archivio JSON simulato.
-- Valutazione delle richieste attraverso regole deterministiche.
-- Generazione di risposte automatiche nei casi previsti.
+Il prototipo comprende:
+
+- Classificazione delle richieste tramite un modello AI locale.
+- Estrazione del numero d'ordine dal messaggio del cliente.
+- Riconoscimento di alcune tipologie di problema: ritardo, prodotto mancante, ordine non ricevuto e richiesta non riconosciuta.
+- Recupero dei dati dell'ordine da un archivio JSON simulato.
+- Applicazione di regole aziendali attraverso un Decision Engine.
+- Visualizzazione di una risposta automatica quando il ritardo è confermato.
 - Richiesta di chiarimenti quando mancano informazioni.
-- Escalation all'operatore in caso di anomalie o informazioni contraddittorie.
+- Escalation all'operatore quando l'ordine non viene trovato o emergono informazioni contraddittorie.
 
-## Tecnologie utilizzate
+## 3. Architettura del sistema
 
-- Python
-- Streamlit
-- Ollama
-- Qwen3:8b
-- JSON
+Il progetto è organizzato in componenti con responsabilità separate.
 
-## Architettura
+| File | Responsabilità |
+|---|---|
+| `app.py` | Interfaccia utente realizzata con Streamlit. |
+| `orchestrator.py` | Coordina il flusso di elaborazione e collega i diversi componenti. |
+| `agents/classifier.py` | Utilizza il modello AI per classificare il messaggio ed estrarre le informazioni. |
+| `logic/decision_engine.py` | Applica le regole aziendali e determina l'azione prevista. |
+| `data/order_manager.py` | Recupera un ordine tramite il suo identificativo. |
+| `data/orders.json` | Contiene i dati degli ordini simulati. |
 
-- `app.py`: interfaccia utente.
-- `orchestrator.py`: coordina il flusso di elaborazione.
-- `agents/classifier.py`: classifica le richieste tramite AI.
-- `logic/decision_engine.py`: applica le regole aziendali.
-- `data/order_manager.py`: recupera i dati degli ordini.
-- `data/orders.json`: contiene gli ordini simulati.
+### Flusso di elaborazione
 
-## Installazione
+1. Il cliente inserisce una richiesta nell'interfaccia.
+2. Il classificatore AI interpreta il messaggio ed estrae le informazioni disponibili.
+3. L'orchestratore verifica la presenza della categoria e dell'identificativo dell'ordine.
+4. Il sistema recupera i dati dell'ordine dall'archivio JSON.
+5. L'orchestratore effettua un controllo su una specifica possibile contraddizione tra quanto dichiarato dal cliente e lo stato dell'ordine.
+6. Il Decision Engine applica le regole previste.
+7. L'interfaccia mostra l'esito: risposta automatica, richiesta di chiarimento oppure intervento dell'operatore.
+
+## 4. Tecnologie utilizzate
+
+- **Python** – logica applicativa e orchestrazione.
+- **Streamlit** – interfaccia utente.
+- **Ollama** – esecuzione locale del modello AI.
+- **Qwen3:8b** – classificazione e interpretazione dei messaggi.
+- **JSON** – archivio dimostrativo degli ordini.
+
+## 5. Installazione e avvio
 
 ### Prerequisiti
 
 - Python installato.
 - Ollama installato e funzionante.
+- Modello `qwen3:8b` disponibile tramite Ollama.
 
-### 1. Clonare il repository
+Il progetto è stato sviluppato e testato con Python 3.14.11.
+
+### 5.1 Clonare il repository
 
 ```bash
-git clone URL_DEL_REPOSITORY
+git clone https://github.com/Zeifer90/AI_Customer_Care.git
 cd AI_Customer_Care
 ```
 
-### 2. Creare un ambiente virtuale
+### 5.2 Creare un ambiente virtuale
 
-```bash
+```powershell
 python -m venv .venv
 ```
 
-### 3. Attivare l'ambiente virtuale (Windows PowerShell)
+### 5.3 Attivare l'ambiente virtuale (Windows PowerShell)
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 4. Installare le dipendenze
+### 5.4 Installare le dipendenze
 
 ```powershell
 python -m pip install -r requirements.txt
 ```
 
-### 5. Scaricare il modello AI
+### 5.5 Scaricare il modello AI
 
 ```powershell
 ollama pull qwen3:8b
 ```
 
-### 6. Avviare l'applicazione
+Assicurarsi che Ollama sia in esecuzione prima di utilizzare l'applicazione.
+
+### 5.6 Avviare l'applicazione
 
 ```powershell
 python -m streamlit run app.py
 ```
 
-Streamlit aprirà l'interfaccia nel browser.
+Streamlit renderà disponibile l'interfaccia nel browser.
 
-## Limiti del prototipo
+## 6. Test effettuati
 
-Questo progetto è una Proof of Concept (PoC), sviluppata a scopo dimostrativo.
+Durante lo sviluppo sono stati verificati diversi scenari:
+
+| Scenario | Risultato atteso |
+|---|---|
+| Ordine ORD001 con ritardo confermato | Risposta automatica con indicazione del ritardo. |
+| Ordine inesistente (ORD999) | Escalation all'operatore. |
+| Richiesta senza numero d'ordine | Richiesta di chiarimento. |
+| Messaggio con problema non identificato | Richiesta di ulteriori informazioni. |
+| Prodotto mancante | Richiesta di chiarimento. |
+| Informazioni contraddittorie sullo stato di consegna | Escalation all'operatore. |
+| Messaggio vuoto nell'interfaccia | Avviso che richiede l'inserimento di un messaggio. |
+
+I test sono stati eseguiti manualmente su scenari dimostrativi. Non rappresentano una valutazione statistica dell'accuratezza del modello AI.
+
+## 7. Limiti attuali del prototipo
+
+Il progetto è una Proof of Concept a scopo dimostrativo e non è progettato per essere utilizzato in un ambiente produttivo.
 
 - Gli ordini sono simulati e memorizzati in un file JSON.
-- Non sono presenti integrazioni con sistemi gestionali reali.
+- Non sono presenti integrazioni con gestionali, sistemi di consegna o CRM reali.
+- Le risposte automatiche vengono mostrate nell'interfaccia, ma non inviate realmente ai clienti.
+- L'escalation viene rappresentata come risultato dell'elaborazione: non viene creato un ticket in un sistema esterno.
 - Non vengono eseguiti pagamenti, rimborsi o cancellazioni reali.
-- Le decisioni automatiche sono limitate alle regole implementate.
-- La classificazione AI richiede ulteriori test per valutarne l'affidabilità su casi più ampi.
+- La gestione delle contraddizioni è limitata a uno specifico controllo sullo stato di consegna.
+- La classificazione AI richiede ulteriori test su un insieme più ampio di messaggi per valutarne l'affidabilità.
 
-## Obiettivo progettuale
+## 8. Obiettivo progettuale
 
-Dimostrare un approccio ibrido in cui AI, automazione tradizionale e regole aziendali collaborano per gestire le richieste dei clienti, prevedendo l'intervento umano quando necessario.
+Il progetto nasce per esplorare un approccio ibrido alla gestione del customer care:
+
+- **AI:** interpretazione dei messaggi e classificazione delle richieste.
+- **Automazione:** recupero dei dati e coordinamento delle operazioni.
+- **Decision Engine:** applicazione di regole aziendali esplicite e verificabili.
+- **Supervisione umana:** gestione dei casi incerti, delle anomalie e delle situazioni che richiedono una decisione dell'operatore.
+
+L'obiettivo non è sostituire completamente il personale di assistenza, ma individuare le attività ripetitive che possono essere automatizzate in sicurezza e lasciare alle persone la gestione dei casi più complessi.
