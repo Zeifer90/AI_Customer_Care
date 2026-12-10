@@ -1,0 +1,53 @@
+
+{
+  "orders": [
+    {
+      "order_id": "ORD001",
+      "status": "in_delivery",
+      "delay_confirmed": true,
+      "delay_minutes": 10,
+      "items": [
+        {
+          "product_id": "P001",
+          "name": "Pizza Margherita",
+          "quantity_ordered": 1,
+          "quantity_prepared": 1
+        }
+      ],
+      "delivery_item_details": "available",
+      "notes": "Ritardo comunicato dal corriere"
+    },
+    {
+      "order_id": "ORD002",
+      "status": "delivered",
+      "delay_confirmed": false,
+      "delay_minutes": 0,
+      "items": [
+        {
+          "product_id": "P002",
+          "name": "Coca-Cola",
+          "quantity_ordered": 2,
+          "quantity_prepared": 2
+        }
+      ],
+      "delivery_item_details": "unavailable",
+      "notes": "Nessuna segnalazione"
+    },
+    {
+      "order_id": "ORD003",
+      "status": "delivered",
+      "delay_confirmed": false,
+      "delay_minutes": 0,
+      "items": [
+        {
+          "product_id": "P003",
+          "name": "Hamburger",
+          "quantity_ordered": 1,
+          "quantity_prepared": 1
+        }
+      ],
+      "delivery_item_details": "unavailable",
+      "notes": "Consegna registrata dal corriere"
+    }
+  ]
+}
